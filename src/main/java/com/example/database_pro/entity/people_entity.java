@@ -22,7 +22,6 @@ public class people_entity {
     private String people_name;
 
 
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="department_foreign",nullable = false)
     private department_entity foreign_department_id;
