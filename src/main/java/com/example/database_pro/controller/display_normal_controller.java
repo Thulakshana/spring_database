@@ -2,6 +2,8 @@ package com.example.database_pro.controller;
 
 import com.example.database_pro.entity.department_entity;
 import com.example.database_pro.entity.people_entity;
+import com.example.database_pro.entity.people_shift_entity;
+import com.example.database_pro.entity.shift_entity;
 import com.example.database_pro.service.display_normal_service;
 import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -29,6 +31,19 @@ public class display_normal_controller {
         List<people_entity> peos=normal_ser.get_all_people();
         return ResponseEntity.ok(peos);
     }
+
+    @GetMapping("/shift")
+    public ResponseEntity<List<shift_entity>>get_all_shift(){
+        List<shift_entity> shifts=normal_ser.get_all_shift();
+        return ResponseEntity.ok(shifts);
+    }
+
+    @GetMapping("/peo_shift")
+    public ResponseEntity<List<people_shift_entity>>get_all_people_shift(){
+        List<people_shift_entity> sh=normal_ser.get_all_people_shift();
+        return ResponseEntity.ok(sh);
+    }
+
 
 
 
